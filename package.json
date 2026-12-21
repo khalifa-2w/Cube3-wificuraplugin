@@ -1,0 +1,13 @@
+{
+    "package_id": "Cube3WifiSender",
+    "package_type": "plugin",
+    "display_name": "Cube3 Wi-Fi support",
+    "package_version": "1.0.0",
+    "sdk_version": 8,
+    "sdk_version_semver": "8.5.0",
+    "author": {
+        "author_id": "heejin",
+        "display_name": "Heejin"
+    },
+    "description": "Sends .cube3 files over Wi-Fi to a 3D Systems Cube 3 printer and auto-installs the Cube Printer plugin if missing."
+}
