@@ -73,4 +73,4 @@ language_selected = True
 ## Credits
 
 - [mirdoc/Cura-CubePrinterPlugin](https://github.com/mirdoc/Cura-CubePrinterPlugin) for the Cube 3 export/writer pipeline.
-- Community Cube 3 Wi-Fi protocol reverse-engineering work that informed the send flow.
+- Cube 3 Wi‑Fi protocol reverse-engineered by Me (based on Cube Print and Cube 3 printer firmware behavior) and originally implemented in my other project; this plugin ports that send/discovery/verification flow.
