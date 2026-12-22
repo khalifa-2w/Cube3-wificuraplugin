@@ -1,5 +1,9 @@
-# Cube3-wificuraplugin
-depends on https://github.com/mirdoc/Cura-CubePrinterPlugin
+## Support
+
+If this plugin helped you, you can support development here:
+
+[![Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/KHA2W)
+
 # Cube 3 Wi-Fi Sender (Cura plugin)
 
 A Cura plugin that sends encrypted `.cube3` print files directly to a **3D Systems Cube 3** printer over Wi-Fi.
@@ -65,12 +69,6 @@ language_selected = True
 - The Cube 3 `.cube3` export depends on the Cube 3 machine/material configuration from CubePrinterPlugin (so Cura emits the expected gcode format).
 - Wi-Fi protocol behavior is based on observed Cube 3 firmware behavior; messages may vary by firmware.
 - No print-start settings are exposed yet (sends the file and issues `BUILD_START`).
-
-## Support
-
-If this plugin helped you, you can support development here:
-
-[![Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/KHA2W)
 
 ## Credits
 
