@@ -2,8 +2,8 @@
 
 If this plugin helped you, you can support development here:
 
-<a href="https://ko-fi.com/KHA2W">
-  <img src="https://ko-fi.com/img/githubbutton_sm.svg" height="100" alt="Support me on Ko-fi">
+<a href="https://ko-fi.com">
+  <img src="https://ko-fi.com" width="260" alt="Support me on Ko-fi">
 </a>
 
 # Cube 3 Wi-Fi Sender (Cura plugin)
