@@ -22,7 +22,7 @@ It combines:
 
 ## Requirements
 
-- **Ultimaker Cura 5.x** (plugin API/SDK as declared in `plugin.json`).
+- **Ultimaker Cura 5.6 only 5.6 was tested idk about the others (plugin API/SDK as declared in `plugin.json`).
 - [Cura-CubePrinterPlugin](https://github.com/mirdoc/Cura-CubePrinterPlugin) installed (this plugin uses its `Cube3Writer` to generate `.cube3` files; it does **not** reimplement `.cube3` encoding).
 - A Cube 3 printer reachable on the same network.
 
@@ -68,7 +68,7 @@ language_selected = True
 
 - The Cube 3 `.cube3` export depends on the Cube 3 machine/material configuration from CubePrinterPlugin (so Cura emits the expected gcode format).
 - Wi-Fi protocol behavior is based on observed Cube 3 firmware behavior; messages may vary by firmware.
-- No print-start settings are exposed yet (sends the file and issues `BUILD_START`).
+- No print-start settings are exposed yet (sends the file and issues `BUILD_START`) starting the print from cura is being worked on but is most likely impossible.
 
 ## Credits
 
