@@ -540,7 +540,7 @@ def prompt_language_selection_if_needed(parent=None):
     dlg.setWindowFlags(dlg.windowFlags() | Qt.WindowType.WindowStaysOnTopHint)
 
     layout = QVBoxLayout(dlg)
-    layout.addWidget(QLabel("Select language / 언어 선택:"))
+    layout.addWidget(QLabel("Select language / Seleccione idioma:"))
 
     combo = QComboBox()
     combo.addItem("English", "en")
@@ -1095,16 +1095,20 @@ class Cube3NetworkOutputDevicePlugin(OutputDevicePlugin):
         auto_connect = bool(prefs.getValue(PREF_AUTO_CONNECT))
 
         def _worker():
-            # 1. Fast path: try saved IP directly over TCP first
-            if auto_connect and saved_ip:
+            # Full UDP broadcast sweep first so we can detect multiple printers
+            # even when a saved printer IP is already known.
+            printers = discover_cube3_printers(timeout_s=2.5)
+
+            # If the saved IP wasn't found via UDP, probe it directly (handles
+            # UDP-blocked/slow cases) and include it as a selectable option.
+            if auto_connect and saved_ip and not any(p.get("ip") == saved_ip for p in printers):
                 direct = query_cube3_printer(saved_ip, timeout_s=1.5)
                 if direct is not None:
-                    Logger.log("i", "Cube3Net: auto-connected to saved printer %s (%s)", direct["name"], saved_ip)
-                    CuraApplication.getInstance().callLater(self._activate_printer, direct, True)
-                    return
+                    printers.append(direct)
+                elif not printers:
+                    # Saved IP is offline and nothing else was discovered; keep it as standby.
+                    printers = [{"name": saved_name, "ip": saved_ip, "status": "Offline / Standby"}]
 
-            # 2. Fallback: full UDP broadcast sweep
-            printers = discover_cube3_printers(timeout_s=2.5)
             CuraApplication.getInstance().callLater(self._handle_discovery_results, printers, saved_ip, saved_name, auto_connect)
 
         threading.Thread(target=_worker, daemon=True).start()
@@ -1112,19 +1116,8 @@ class Cube3NetworkOutputDevicePlugin(OutputDevicePlugin):
     def _handle_discovery_results(self, printers, saved_ip: str, saved_name: str, auto_connect: bool):
         printers = printers or []
 
-        # Match saved IP in discovery list
-        if auto_connect and saved_ip:
-            for p in printers:
-                if p.get("ip") == saved_ip:
-                    self._activate_printer(p, silent=True)
-                    return
-
-        # Auto-select silently if only one printer is on the network
-        if auto_connect and len(printers) == 1:
-            self._activate_printer(printers[0], silent=True)
-            return
-
-        # Multiple printers found -> open picker dialog
+        # Multiple printers found -> always show picker so the user can choose,
+        # even when a saved printer IP exists.
         if len(printers) > 1 and not self._picker_open:
             self._picker_open = True
             try:
@@ -1135,7 +1128,12 @@ class Cube3NetworkOutputDevicePlugin(OutputDevicePlugin):
                 self._picker_open = False
             return
 
-        # Offline fallback: still register the saved IP so it's ready once powered on
+        # Exactly one printer found -> auto-select it.
+        if auto_connect and len(printers) == 1:
+            self._activate_printer(printers[0], silent=True)
+            return
+
+        # No printers discovered at all, but we have a saved IP -> register standby.
         if auto_connect and saved_ip and not printers:
             Logger.log("i", "Cube3Net: registering offline saved printer %s (%s)", saved_name, saved_ip)
             self._activate_printer({"name": saved_name, "ip": saved_ip, "status": "Offline / Standby"}, silent=True)
