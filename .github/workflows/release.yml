@@ -1,0 +1,26 @@
+name: Build and Release Cura Package
+
+on:
+  push:
+    tags:
+      - '*' # stan loona
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Package .curapackage
+        run: |
+          zip -r Cube3WifiSender.curapackage package.json files/
+
+      - name: Create GitHub Release and Upload Asset
+        uses: softprops/action-gh-release@v2
+        with:
+          files: Cube3WifiSender.curapackage
+          generate_release_notes: true
